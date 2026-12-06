@@ -1,10 +1,61 @@
-/* Candidate presentation only. No financial or save mutations. */
-(function(w){'use strict';const old=w.PuppetArt.render,walk=w.WalkArt.avatar,set=w.PuppetArt.setMood,update=w.PuppetArt.update;const poses={calm:0,think:1,worry:2,happy:3,done:3,relief:0},em={'🤔':'think','💭':'think','😕':'worry','😟':'worry','😊':'happy','😄':'happy','🎉':'done','💪':'done','✅':'done'};
-const box=n=>`${n%4*384} ${Math.floor(n/4)*512} 384 512`;
-function render(p,j,s=0,a=0,d=false,m='calm'){if(Number(p)!==0||j!=='office')return old(p,j,s,a,d,m);m=Object.hasOwn(poses,m)?m:'calm';return `<svg xmlns="http://www.w3.org/2000/svg" class="avatar-art office-figure" viewBox="0 0 240 320" role="img" aria-label="行政人員${s?'，技能訓練完成':''}${a?'，安全訓練完成':''}${d?'，目標完成':''}" data-person="0" data-job="office" data-marks="${s}-${a}-${d}" data-mood="${m}"><ellipse cx="120" cy="311" rx="30" ry="5" opacity=".2" fill="#304438"/><svg class="crop" width="240" height="320" viewBox="${box(poses[m])}" overflow="hidden"><image href="office-figure.png" width="1536" height="1024"/></svg>${s?'<g class="figure-skill"><title>技能訓練完成</title><circle cx="26" cy="232" r="13" fill="#eac46d"/><path d="M20 232l4 4 8-9" fill="none" stroke="#705d35" stroke-width="3"/></g>':''}${a?'<g class="figure-safety"><title>安全訓練完成</title><path d="M26 255l12 4v12l-12 8-12-8v-12Z" fill="#7cae9d"/></g>':''}${d?'<g class="figure-goal"><title>生活目標完成</title><path d="M214 255l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#efbd58"/></g>':''}</svg>`;}
-function frameBox(v,n){const crop=v.querySelector('.crop'),next=box(n);if(crop.getAttribute('viewBox')!==next)crop.setAttribute('viewBox',next);}
-function mood(el,m){const v=el?.querySelector('.office-figure');if(!v)return false;v.dataset.mood=Object.hasOwn(poses,m)?m:'calm';frameBox(v,poses[v.dataset.mood]);return true;}
-w.avatarSVG=w.PuppetArt.render=render;w.PuppetArt.setMood=(e,m)=>{if(!mood(e,m))set(e,m)};w.PuppetArt.update=(e,m)=>{if(!mood(e,em[m]||'calm'))update(e,m)};
-w.WalkArt.avatar=(x,e='🙂')=>Number(x.career.personId)===0&&x.career.job==='office'?`<div class="walk-person-art">${render(0,'office',x.training.filter(t=>t.type==='skill').length,x.training.filter(t=>t.type==='safety').length,x.goalPlan.paid,em[e]||'calm')}</div>`:walk(x,e);
-let phase=0,last=0;function tick(t){const dt=Math.min(60,t-last||0);last=t;const v=document.querySelector('.stage-person .office-figure');if(v){const run=v.closest('.stage-running')&&!document.hidden&&!document.querySelector('dialog[open],.stage-app[data-held="true"]')&&!document.body.classList.contains('flow-reduced')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;if(run)phase=(phase+dt)%960;frameBox(v,run?[4,7,5,7][Math.floor(phase/240)]:poses[v.dataset.mood]||0);}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+/* Generated office figure with continuous, planted-foot presentation rig.
+ * Presentation only: no engine, save, random, or financial access. */
+(function(w){'use strict';
+const previous={render:w.PuppetArt.render,avatar:w.WalkArt.avatar,setMood:w.PuppetArt.setMood,update:w.PuppetArt.update};
+const poses={calm:0,think:1,worry:2,happy:3,done:3,relief:0};
+const emotions={'🤔':'think','💭':'think','😕':'worry','😟':'worry','😊':'happy','😄':'happy','🎉':'done','💪':'done','✅':'done'};
+let serial=0;
+const box=n=>`${n*384} 0 384 512`;
+const image='<image href="office-figure.png" width="1536" height="1024"/>';
+const cleanMood=m=>Object.hasOwn(poses,m)?m:'calm';
+// A slow in-place walk: a foot remains fixed throughout its support half-cycle.
+// Swing uses a smooth zero-velocity lift; no frame swaps or world translation.
+function gait(phase,weight=1){
+ const leg=offset=>{const t=((phase+offset)%1+1)%1;const q=t<.5?Math.sin(t*2*Math.PI)**2:0;return {lift:12*q*weight,bend:5*q*weight};};
+ return {left:leg(0),right:leg(.5),arm:Math.sin(phase*2*Math.PI)*3*weight};
+}
+function segment(x,y,len,tx,ty,ex,ey){const dx=(ex-tx)/len,dy=(ey-ty)/len;const norm=Math.hypot(dx,dy)||1;const a=dy/norm,b=-dx/norm;return `matrix(${a} ${b} ${dx} ${dy} ${tx-a*x-dx*y} ${ty-b*x-dy*y})`;}
+function render(person,job,skill=0,safety=0,done=false,mood='calm'){
+ if(Number(person)!==0||job!=='office')return previous.render(person,job,skill,safety,done,mood);
+ mood=cleanMood(mood);const id='of'+(++serial),paths={
+ body:'M0 0H384V270H244V337H140V270H0Z',
+ handL:'M0 270H140V337H0Z',handR:'M244 270H384V337H244Z',
+ thighL:'M138 328H193V395H138Z',shinL:'M136 384H193V467H136Z',shoeL:'M130 458H193V505H130Z',
+ thighR:'M193 328H248V395H193Z',shinR:'M193 384H250V467H193Z',shoeR:'M193 458H255V505H193Z'
+ };
+ const part=(key,cls='')=>`<g class="${cls||key}" clip-path="url(#${id}-${key})">${image}</g>`;
+ const defs=Object.entries(paths).map(([key,path])=>`<clipPath id="${id}-${key}" clipPathUnits="userSpaceOnUse"><path d="${path}"/></clipPath>`).join('');
+ const badges=`${skill?'<g class="figure-skill"><title>技能訓練完成</title><circle cx="94" cy="178" r="7" fill="#eac46d"/><path d="M90 178l3 3 5-6" fill="none" stroke="#705d35" stroke-width="1.6"/></g>':''}${safety?'<g class="figure-safety"><title>安全訓練完成</title><path d="M145 169l7 3v8l-7 5-7-5v-8Z" fill="#639986" stroke="#f7f3df" stroke-width="1"/></g>':''}${done?'<g class="figure-goal"><title>生活目標完成</title><path d="M161 289l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#efbd58"/></g>':''}`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" class="avatar-art office-figure" viewBox="0 0 240 320" role="img" aria-label="行政人員${skill?'，技能訓練完成':''}${safety?'，安全訓練完成':''}${done?'，目標完成':''}" data-person="0" data-job="office" data-marks="${skill}-${safety}-${done}" data-mood="${mood}"><defs>${defs}</defs><ellipse class="figure-shadow" cx="120" cy="312" rx="34" ry="4" fill="#304438" opacity=".2"/><g class="figure-rig" visibility="hidden" transform="scale(.625)">${['L','R'].map(side=>`<g class="leg-${side}-upper">${part('thigh'+side)}</g><g class="leg-${side}-lower">${part('shin'+side)}</g><g class="leg-${side}-foot">${part('shoe'+side)}</g>`).join('')}${part('body')}<g class="hand-L">${part('handL')}</g><g class="hand-R">${part('handR')}</g></g><svg class="crop" width="240" height="320" viewBox="${box(poses[mood])}" overflow="hidden">${image}</svg>${badges}</svg>`;
+}
+function attr(el,key,value){if(el&&el.getAttribute(key)!==String(value))el.setAttribute(key,value);}
+function setPose(v,m){v.dataset.mood=cleanMood(m);attr(v.querySelector('.crop'),'viewBox',box(poses[v.dataset.mood]));}
+function mood(el,m){const v=el?.matches?.('.office-figure')?el:el?.querySelector('.office-figure');if(!v)return false;setPose(v,m);return true;}
+function rig(v,p,weight){const g=gait(p,weight);for(const [side,x,sign,state] of [['L',166,1,g.left],['R',217,-1,g.right]]){
+ const kneeX=x+sign*state.bend,kneeY=390-state.lift*.45,ankleY=462-state.lift;
+ attr(v.querySelector(`.leg-${side}-upper`),'transform',segment(x,332,58,x,332,kneeX,kneeY));
+ attr(v.querySelector(`.leg-${side}-lower`),'transform',segment(x,390,72,kneeX,kneeY,x,ankleY));
+ attr(v.querySelector(`.leg-${side}-foot`),'transform',`translate(0 ${-state.lift})`);
+ }
+ attr(v.querySelector('.hand-L'),'transform',`rotate(${g.arm} 124 274)`);
+ attr(v.querySelector('.hand-R'),'transform',`rotate(${-g.arm} 259 274)`);
+}
+w.avatarSVG=w.PuppetArt.render=render;
+w.PuppetArt.setMood=(el,m)=>{if(!mood(el,m))previous.setMood(el,m);};
+w.PuppetArt.update=(el,e)=>{if(!mood(el,emotions[e]||'calm'))previous.update(el,e);};
+w.WalkArt.avatar=(x,e='🙂')=>Number(x.career.personId)===0&&x.career.job==='office'?`<div class="walk-person-art">${render(0,'office',x.training.filter(t=>t.type==='skill').length,x.training.filter(t=>t.type==='safety').length,x.goalPlan.paid,emotions[e]||'calm')}</div>`:previous.avatar(x,e);
+// Expose pure geometry for deterministic foot-contact regression checks.
+w.OfficeFigureMath={gait,segment};
+let phase=0,last=null,blend=0;
+const media=matchMedia('(prefers-reduced-motion:reduce)');
+function tick(now){const dt=last===null?0:Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+ const v=document.querySelector('.stage-person .office-figure');
+ if(v){const reduced=media.matches||document.body.classList.contains('flow-reduced');
+ const running=!!v.closest('.stage-running')&&!document.hidden&&!document.querySelector('dialog[open],.stage-app[data-held="true"]')&&!reduced;
+ blend=reduced?0:Math.max(0,Math.min(1,blend+(running?1:-1)*dt/.2));
+ if(running)phase=(phase+dt/1.4)%1;
+ const walking=blend>0;attr(v.querySelector('.figure-rig'),'visibility',walking?'visible':'hidden');attr(v.querySelector('.crop'),'visibility',walking?'hidden':'visible');
+ if(walking)rig(v,phase,blend);
+ }else{blend=0;phase=0;}requestAnimationFrame(tick);
+}requestAnimationFrame(tick);
 })(window);
