@@ -15,3 +15,23 @@
 
 提交：本文件隨「Add office model-house scene pilot」同一提交發布；精確 SHA 可查本文件 git log。
 現行原始碼：source-evolution-20261202.zip（已更新），解壓後執行 python scripts/build.py。
+
+## 復原批次：未發布候選版
+從 996fbb3 重建 person0/office 公仔。內建圖像生成：1536×1024 RGBA，正面成年行政人物、薄荷開襟衫、深色褲鞋、黏土材質、左上光；4×2圖格含四表情與步態。生成步態仍有重複格，程式使用4/7/5/7序列作候選，不宣稱流暢度已驗收。office-figure.js 接入人物、表情、暫停、對話框、減少動態；其他人物職業回退舊圖。
+主遊戲與展示頁已本地整合。尚未完成瀏覽器視覺、跨裝置或發布驗收。財務與存檔引擎沒有修改。下一步先完成視覺驗收與發布，不進入第二階段。
+
+## 2026-12-05｜1B 候選版補漏（未發布）
+重新核對遠端 main 仍為 996fbb30df0cb6b398e0c0a0dc4dfd2dcbfa289a。
+實際修正：補回技能／安全訓練及生活目標 SVG 徽章；保留人物與標記資料；圖片格未變時不重寫 viewBox，暫停／減少動態時避免重複 DOM 更新。
+新增 tests/office-figure.test.cjs：31 種非樣板人物職業組合回退、徽章條件、思考、停止、等待決策與減少動態通過。此為程式測試，不代表步態視覺驗收。
+發布阻礙：GitHub create_blob 回傳 403 Resource not accessible by integration；CLI 未登入。瀏覽器連線本機預覽回傳 ERR_CONNECTION_REFUSED。未發布、無新遠端提交；仍須視覺檢核步態與接地、實機驗證及部署。不能進入第二階段。
+
+
+## 2026-12-06｜1B 驗收頁已發布，主遊戲整合未完成
+GitHub Connector 安裝後寫入成功；403 阻礙解除。
+已發布隔離測試頁 art-preview.html、office-figure.png 與 office-figure.js。部署提交 23d851d1e981fd9349c1521c36e2a491d0a9afcd。此頁不是主遊戲，不能將本紀錄當作 1B 整批完成。
+Chromium 正式 Pages 實際點選驗證：思考、擔心、開心、走路及減少動態；圖像可讀取，人物兩手兩腳完整，表情可切換。沒有發現網站本身的 JS 載入錯誤；瀏覽器擴充功能有自己的 metadata 錯誤。未進行 iOS 或電子白板實機測試。
+驗收未通過項目：圖集走路姿勢重複，4/7/5/7 串接的步態連續性不合格；腳底高低需要校準；徽章在人物側邊懸浮，尚須與介面整合。新生成的另一組步態仍有重複，已拒用，不假稱完成。
+測試通過：office-figure.test.cjs（31 種其他搭配回退、徽章、暫停、等待決策、減少動態）、reserve（8 局）、audit（60 次勝利小遊戲與帳務）、evolution（32 局與 793 次連鎖事件）。財務與存檔引擎未改動。
+主遊戲 index.html 與 characters.html 維持原版；src/index.html 沒有啟用 office-figure.js。現行原始碼封裝包括未啟用的候選模組與測試；重新建置主遊戲須與正式 index.html 一致。
+下一批：接續此已入庫候選模組，修正步態與接地後再做主遊戲整合與跨裝置檢查。不要重畫已通過的待機與表情、不要跳入第二階段。
