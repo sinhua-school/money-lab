@@ -6,7 +6,7 @@ const poses={calm:0,think:1,worry:2,happy:3,done:3,relief:0};
 const emotions={'🤔':'think','💭':'think','😕':'worry','😟':'worry','😊':'happy','😄':'happy','🎉':'done','💪':'done','✅':'done'};
 let serial=0;
 const poseTransform=n=>`scale(.625) translate(${-n*384} 0)`;
-const image='<image href="office-figure.png" width="1536" height="1024"/>';
+const officeImage='<image href="office-figure.png" width="1536" height="1024"/>';
 const cleanMood=m=>Object.hasOwn(poses,m)?m:'calm';
 // A slow in-place walk: a foot remains fixed throughout its support half-cycle.
 // Swing uses a smooth zero-velocity lift; no frame swaps or world translation.
@@ -16,34 +16,37 @@ function gait(phase,weight=1){
 }
 function segment(x,y,len,tx,ty,ex,ey){const dx=(ex-tx)/len,dy=(ey-ty)/len;const norm=Math.hypot(dx,dy)||1;const a=dy/norm,b=-dx/norm;return `matrix(${a} ${b} ${dx} ${dy} ${tx-a*x-dx*y} ${ty-b*x-dy*y})`;}
 function render(person,job,skill=0,safety=0,done=false,mood='calm'){
- if(Number(person)!==0||job!=='office')return previous.render(person,job,skill,safety,done,mood);
+ const artist=Number(person)===1&&job==='artist';
+ if(!artist&&(Number(person)!==0||job!=='office'))return previous.render(person,job,skill,safety,done,mood);
+ const image=artist?officeImage.replace('office-figure.png','artist-figure-v1.png'):officeImage;
  mood=cleanMood(mood);const id='of'+(++serial),paths={
  body:'M0 0H384V270H244V337H140V270H0Z',
  handL:'M0 270H140V337H0Z',handR:'M244 270H384V337H244Z',
  thighL:'M138 328H193V395H138Z',shinL:'M136 384H193V467H136Z',shoeL:'M130 458H193V505H130Z',
  thighR:'M193 328H248V395H193Z',shinR:'M193 384H250V467H193Z',shoeR:'M193 458H255V505H193Z'
  };
+ if(artist)Object.assign(paths,{body:'M0 0H384V270H232V337H136V270H0Z',handL:'M0 270H136V356H0Z',handR:'M232 270H384V356H232Z',thighL:'M124 328H183V395H124Z',shinL:'M122 384H183V467H122Z',shoeL:'M118 458H183V505H118Z',thighR:'M183 328H238V395H183Z',shinR:'M183 384H242V467H183Z',shoeR:'M183 458H250V505H183Z'});
  const part=(key,cls='')=>`<g class="${cls||key}" clip-path="url(#${id}-${key})">${image}</g>`;
  const defs=Object.entries(paths).map(([key,path])=>`<clipPath id="${id}-${key}" clipPathUnits="userSpaceOnUse"><path d="${path}"/></clipPath>`).join('');
  const badges=`${skill?'<g class="figure-skill"><title>技能訓練完成</title><circle cx="94" cy="178" r="7" fill="#eac46d"/><path d="M90 178l3 3 5-6" fill="none" stroke="#705d35" stroke-width="1.6"/></g>':''}${safety?'<g class="figure-safety"><title>安全訓練完成</title><path d="M145 169l7 3v8l-7 5-7-5v-8Z" fill="#639986" stroke="#f7f3df" stroke-width="1"/></g>':''}${done?'<g class="figure-goal"><title>生活目標完成</title><path d="M161 289l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#efbd58"/></g>':''}`;
- return `<svg xmlns="http://www.w3.org/2000/svg" class="avatar-art office-figure" viewBox="0 0 240 320" role="img" aria-label="行政人員${skill?'，技能訓練完成':''}${safety?'，安全訓練完成':''}${done?'，目標完成':''}" data-person="0" data-job="office" data-marks="${skill}-${safety}-${done}" data-mood="${mood}"><defs>${defs}<clipPath id="${id}-pose" clipPathUnits="userSpaceOnUse"><rect width="240" height="320"/></clipPath></defs><ellipse class="figure-shadow" cx="120" cy="312" rx="34" ry="4" fill="#304438" opacity=".2"/><g class="figure-rig" visibility="hidden" transform="scale(.625)">${['L','R'].map(side=>`<g class="leg-${side}-upper">${part('thigh'+side)}</g><g class="leg-${side}-lower">${part('shin'+side)}</g><g class="leg-${side}-foot">${part('shoe'+side)}</g>`).join('')}${part('body')}<g class="hand-L">${part('handL')}</g><g class="hand-R">${part('handR')}</g></g><g class="crop" clip-path="url(#${id}-pose)"><g class="figure-pose" transform="${poseTransform(poses[mood])}">${image}</g></g>${badges}</svg>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" class="avatar-art office-figure ${artist?'artist-figure':''}" viewBox="0 0 240 320" role="img" aria-label="${artist?'插畫接案者':'行政人員'}${skill?'，技能訓練完成':''}${safety?'，安全訓練完成':''}${done?'，目標完成':''}" data-person="${Number(person)}" data-job="${job}" data-marks="${skill}-${safety}-${done}" data-mood="${mood}"><defs>${defs}<clipPath id="${id}-pose" clipPathUnits="userSpaceOnUse"><rect width="240" height="320"/></clipPath></defs><ellipse class="figure-shadow" cx="120" cy="312" rx="34" ry="4" fill="#304438" opacity=".2"/><g class="figure-rig" visibility="hidden" transform="scale(.625)">${['L','R'].map(side=>`<g class="leg-${side}-upper">${part('thigh'+side)}</g><g class="leg-${side}-lower">${part('shin'+side)}</g><g class="leg-${side}-foot">${part('shoe'+side)}</g>`).join('')}${part('body')}<g class="hand-L">${part('handL')}</g><g class="hand-R">${part('handR')}</g></g><g class="crop" clip-path="url(#${id}-pose)"><g class="figure-pose" transform="${poseTransform(poses[mood])}">${image}</g></g>${badges}</svg>`;
 }
 function attr(el,key,value){if(el&&el.getAttribute(key)!==String(value))el.setAttribute(key,value);}
 function setPose(v,m){v.dataset.mood=cleanMood(m);attr(v.querySelector('.figure-pose'),'transform',poseTransform(poses[v.dataset.mood]));}
 function mood(el,m){const v=el?.matches?.('.office-figure')?el:el?.querySelector('.office-figure');if(!v)return false;setPose(v,m);return true;}
-function rig(v,p,weight){const g=gait(p,weight);for(const [side,x,sign,state] of [['L',166,1,g.left],['R',217,-1,g.right]]){
+function rig(v,p,weight){const g=gait(p,weight),artist=v.dataset.job==='artist';for(const [side,x,sign,state] of [['L',artist?155:166,1,g.left],['R',artist?208:217,-1,g.right]]){
  const kneeX=x+sign*state.bend,kneeY=390-state.lift*.45,ankleY=462-state.lift;
  attr(v.querySelector(`.leg-${side}-upper`),'transform',segment(x,332,58,x,332,kneeX,kneeY));
  attr(v.querySelector(`.leg-${side}-lower`),'transform',segment(x,390,72,kneeX,kneeY,x,ankleY));
  attr(v.querySelector(`.leg-${side}-foot`),'transform',`translate(0 ${-state.lift})`);
  }
- attr(v.querySelector('.hand-L'),'transform',`rotate(${g.arm} 124 274)`);
- attr(v.querySelector('.hand-R'),'transform',`rotate(${-g.arm} 259 274)`);
+ attr(v.querySelector('.hand-L'),'transform',`rotate(${g.arm} ${artist?113:124} ${artist?297:274})`);
+ attr(v.querySelector('.hand-R'),'transform',`rotate(${-g.arm} ${artist?252:259} ${artist?297:274})`);
 }
 w.avatarSVG=w.PuppetArt.render=render;
 w.PuppetArt.setMood=(el,m)=>{if(!mood(el,m))previous.setMood(el,m);};
 w.PuppetArt.update=(el,e)=>{if(!mood(el,emotions[e]||'calm'))previous.update(el,e);};
-w.WalkArt.avatar=(x,e='🙂')=>Number(x.career.personId)===0&&x.career.job==='office'?`<div class="walk-person-art">${render(0,'office',x.training.filter(t=>t.type==='skill').length,x.training.filter(t=>t.type==='safety').length,x.goalPlan.paid,emotions[e]||'calm')}</div>`:previous.avatar(x,e);
+w.WalkArt.avatar=(x,e='🙂')=>((Number(x.career.personId)===0&&x.career.job==='office')||(Number(x.career.personId)===1&&x.career.job==='artist'))?`<div class="walk-person-art">${render(x.career.personId,x.career.job,x.training.filter(t=>t.type==='skill').length,x.training.filter(t=>t.type==='safety').length,x.goalPlan.paid,emotions[e]||'calm')}</div>`:previous.avatar(x,e);
 // Expose pure geometry for deterministic foot-contact regression checks.
 w.OfficeFigureMath={gait,segment};
 let phase=0,last=null,blend=0;
