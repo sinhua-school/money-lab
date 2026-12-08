@@ -85,3 +85,5 @@ Chromium 正式 Pages 實際點選驗證：思考、擔心、開心、走路及�
 
 提交：本節隨「Add curly-haired illustrator figure with calibrated presentation rig」同一提交；精確 SHA 可查本檔 git log。部署須再核對 Pages workflow 及正式檔案。
 下一批：2A-2 插畫工作室模型屋場景，先與新公仔統一材質、透視、光源及接地；再繼續擴充其餘人物職業。既有合格表情不重畫。
+
+發布補檢：整合提交 9e6f647175d68e299e380cd4cf53b76b8fc47b5c 的 Pages completed/success。正式展示頁曾沿用瀏覽器快取的舊外部人物模組，已增加模組版本參數；主遊戲模組為內嵌，不受此快取問題影響。
