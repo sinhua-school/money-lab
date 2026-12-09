@@ -1,0 +1,358 @@
+{
+  "date": "2026-12-09",
+  "runtime": "cloud Chromium via isolated iframe; no iOS or whiteboard hardware",
+  "candidate": "f2c2430db23439aa10cf0308f1ce623c524043c8",
+  "figures": [
+    0,
+    1,
+    3
+  ],
+  "layout_sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "observed_layout": "All listed sizes passed overflow, 3:2 scene, complete figure, text separation and reachable main control checks",
+  "visual": "Both new atlases displayed; thoughtful, concerned, happy and in-place stepping inspected. No additional limbs or adjacent atlas cells observed.",
+  "motion_status": "PASS: condition-based wait confirmed visible rig during play, hidden rig after pause, and reduced motion via actual settings control",
+  "financial_regressions": [
+    "office-figure 28 fallback, 1401 phase samples",
+    "reserve 8 journeys",
+    "audit 60 winning mini-games and failed challenge",
+    "evolution 32 journeys,793 causal events"
+  ],
+  "limitations": [
+    "No iOS/Safari hardware",
+    "No physical whiteboard or projector",
+    "No directional travel animation"
+  ],
+  "results": [
+    {
+      "person": 0,
+      "size": "390x844",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion",
+        "book_panel",
+        "life_panel"
+      ]
+    },
+    {
+      "person": 0,
+      "size": "844x390",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion",
+        "book_panel",
+        "life_panel"
+      ]
+    },
+    {
+      "person": 0,
+      "size": "768x1024",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion",
+        "book_panel",
+        "life_panel"
+      ]
+    },
+    {
+      "person": 0,
+      "size": "1024x768",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion"
+      ]
+    },
+    {
+      "person": 0,
+      "size": "1366x768",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion"
+      ]
+    },
+    {
+      "person": 0,
+      "size": "1920x1080",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion"
+      ]
+    },
+    {
+      "person": 3,
+      "size": "390x844",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion",
+        "book_panel",
+        "life_panel"
+      ]
+    },
+    {
+      "person": 3,
+      "size": "844x390",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion",
+        "book_panel",
+        "life_panel"
+      ]
+    },
+    {
+      "person": 3,
+      "size": "768x1024",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion",
+        "book_panel",
+        "life_panel"
+      ]
+    },
+    {
+      "person": 3,
+      "size": "1024x768",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion"
+      ]
+    },
+    {
+      "person": 3,
+      "size": "1366x768",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion"
+      ]
+    },
+    {
+      "person": 3,
+      "size": "1920x1080",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion"
+      ]
+    },
+    {
+      "person": 1,
+      "size": "390x844",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion",
+        "book_panel",
+        "life_panel"
+      ]
+    },
+    {
+      "person": 1,
+      "size": "844x390",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion",
+        "book_panel",
+        "life_panel"
+      ]
+    },
+    {
+      "person": 1,
+      "size": "768x1024",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion",
+        "book_panel",
+        "life_panel"
+      ]
+    },
+    {
+      "person": 1,
+      "size": "1024x768",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion"
+      ]
+    },
+    {
+      "person": 1,
+      "size": "1366x768",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion"
+      ]
+    },
+    {
+      "person": 1,
+      "size": "1920x1080",
+      "passed": true,
+      "checks": [
+        "no_horizontal_overflow",
+        "scene_ratio_3_2",
+        "figure_in_scene",
+        "text_separation",
+        "main_control_visible",
+        "no_page_errors",
+        "walking",
+        "stopped",
+        "reduced_motion"
+      ]
+    }
+  ]
+}
