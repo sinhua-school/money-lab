@@ -16,9 +16,9 @@ function gait(phase,weight=1){
 }
 function segment(x,y,len,tx,ty,ex,ey){const dx=(ex-tx)/len,dy=(ey-ty)/len;const norm=Math.hypot(dx,dy)||1;const a=dy/norm,b=-dx/norm;return `matrix(${a} ${b} ${dx} ${dy} ${tx-a*x-dx*y} ${ty-b*x-dy*y})`;}
 function render(person,job,skill=0,safety=0,done=false,mood='calm'){
- const artist=Number(person)===1&&job==='artist';
+ const artist=[0,1,3].includes(Number(person))&&job==='artist';
  if(!artist&&(Number(person)!==0||job!=='office'))return previous.render(person,job,skill,safety,done,mood);
- const image=artist?officeImage.replace('office-figure.png','artist-figure-v1.png'):officeImage;
+ const image=artist?officeImage.replace('office-figure.png',Number(person)===1?'artist-figure-v1.png':`artist-person${Number(person)}-v1.png`):officeImage;
  mood=cleanMood(mood);const id='of'+(++serial),paths={
  body:'M0 0H384V270H244V337H140V270H0Z',
  handL:'M0 270H140V337H0Z',handR:'M244 270H384V337H244Z',
@@ -46,7 +46,7 @@ function rig(v,p,weight){const g=gait(p,weight),artist=v.dataset.job==='artist';
 w.avatarSVG=w.PuppetArt.render=render;
 w.PuppetArt.setMood=(el,m)=>{if(!mood(el,m))previous.setMood(el,m);};
 w.PuppetArt.update=(el,e)=>{if(!mood(el,emotions[e]||'calm'))previous.update(el,e);};
-w.WalkArt.avatar=(x,e='🙂')=>((Number(x.career.personId)===0&&x.career.job==='office')||(Number(x.career.personId)===1&&x.career.job==='artist'))?`<div class="walk-person-art">${render(x.career.personId,x.career.job,x.training.filter(t=>t.type==='skill').length,x.training.filter(t=>t.type==='safety').length,x.goalPlan.paid,emotions[e]||'calm')}</div>`:previous.avatar(x,e);
+w.WalkArt.avatar=(x,e='🙂')=>((Number(x.career.personId)===0&&x.career.job==='office')||([0,1,3].includes(Number(x.career.personId))&&x.career.job==='artist'))?`<div class="walk-person-art">${render(x.career.personId,x.career.job,x.training.filter(t=>t.type==='skill').length,x.training.filter(t=>t.type==='safety').length,x.goalPlan.paid,emotions[e]||'calm')}</div>`:previous.avatar(x,e);
 // Expose pure geometry for deterministic foot-contact regression checks.
 w.OfficeFigureMath={gait,segment};
 let phase=0,last=null,blend=0;
