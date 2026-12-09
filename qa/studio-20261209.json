@@ -354,5 +354,8 @@
         "reduced_motion"
       ]
     }
-  ]
+  ],
+  "published_commit": "e85351a94c8fbab26d7003fb2e1b9500c29de9e2",
+  "pages_run": 48308542731,
+  "deployment": "completed/success; published files byte-identical"
 }
