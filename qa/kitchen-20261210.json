@@ -1,0 +1,336 @@
+{
+  "environment": "Cloud Chromium dimension simulation; not iOS or hardware validation",
+  "candidate": "26a69c28b6d2c15d3155144cb28a491861e90dd6",
+  "results": [
+    {
+      "size": "390x844",
+      "person": "3",
+      "job": "office",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true,
+        "bookPanel": true,
+        "lifePanel": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "844x390",
+      "person": "3",
+      "job": "office",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "768x1024",
+      "person": "3",
+      "job": "office",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "1024x768",
+      "person": "3",
+      "job": "office",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "1366x768",
+      "person": "3",
+      "job": "office",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "1920x1080",
+      "person": "3",
+      "job": "office",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "390x844",
+      "person": "0",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true,
+        "bookPanel": true,
+        "lifePanel": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "844x390",
+      "person": "0",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "768x1024",
+      "person": "0",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "1024x768",
+      "person": "0",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "1366x768",
+      "person": "0",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "1920x1080",
+      "person": "0",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "390x844",
+      "person": "1",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true,
+        "bookPanel": true,
+        "lifePanel": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "844x390",
+      "person": "1",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "768x1024",
+      "person": "1",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "1024x768",
+      "person": "1",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "1366x768",
+      "person": "1",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "size": "1920x1080",
+      "person": "1",
+      "job": "kitchen",
+      "checks": {
+        "overflow": true,
+        "ratio": true,
+        "figureInScene": true,
+        "noTextOverlap": true,
+        "controlVisible": true,
+        "noErrors": true,
+        "walking": true,
+        "stopped": true,
+        "reduced": true
+      },
+      "passed": true,
+      "errors": []
+    }
+  ]
+}
