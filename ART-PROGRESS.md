@@ -140,3 +140,5 @@ Chromium 正式 Pages 實際點選驗證：思考、擔心、開心、走路及�
 與基準封裝比對，僅src/clarity.css、characters.html、notebook-ui.js、office-figure.js、game-look.js變動；所有財務/存檔邏輯保持。三張人物PNG與一張場景PNG的遠端Git blob均核對相同。現行封裝包含src/scripts/tests/qa與進度，已可重現建置。
 
 待正式發布累計10/32人物（本批新增3）、3個模型屋場景（新增1）、0/3小遊戲美術。本批完成4個子項。下一整批：補齊person2/3餐飲搭配，接續外送職業人物與模型屋/配送站場景，目標2～4個相關子項；其餘22組人物、其他場所/住家/商店/醫院、事件閱讀、3款小遊戲及提示/紙張/圖表、跨裝置收尾仍待完成。保留排程；未修改另一遊戲。
+
+發布核實：驗收分支785ec2cf13a1bdc815754d4cf2d86faa9f736c22；正式整合提交e519e6c22f6ba368a3b0d6fe4adc2ac0c0e1ba55，GitHub Pages run48549510725 completed/success。main的12個相關Git blob與本批驗收檔一致；正式art-preview.html已顯示餐飲人物與餐館，kitchen-person1-v1.png擔心姿態、kitchen-person0-v1.png踏步/停步思考均實際載入。正式累計10/32搭配、3模型屋、0/3小遊戲美術，整體尚未完成。本次使用者端曾顯示圖像步驟要求逾時，但四張素材均已完成且遠端核實，沒有因此遺失成果。下一批按上列餐飲補齊及外送職業接續。
