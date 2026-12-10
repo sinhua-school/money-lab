@@ -127,3 +127,5 @@ Chromium 正式 Pages 實際點選驗證：思考、擔心、開心、走路及�
 本批正式發布前累計候選：人物搭配7/32（本批新增3）、模型屋場景2、小遊戲美術重製0/3。正式發布、Pages與逐位元核對結果待追加；未修改sinhua-monster或任何排程。
 
 下一整批：完成person3/office，使行政職業4/4；接續餐飲職業模型屋場景及至少2位餐飲人物，目標同批交付3至4個可驗收子項。之後仍有其他職業人物與場所、事件聚焦、3款小遊戲、怪獸提示／紙張／投資圖表及跨裝置實機收尾；不將本批視為整體完成。
+
+發布核實：正式整合提交8e2688f21a5c026b597054550a6181bb34c04ccb；GitHub Pages run 48497487695 completed/success。正式main的index.html、office-figure.js、art-preview.html、characters.html、3張新PNG、進度、QA與原始碼封裝共10個Git blob皆與驗收檔一致。正式展示頁實際載入artist-person2-v1.png、office-person1-v1.png、office-person2-v1.png，綁髮插畫師擔心表情、捲髮行政踏步及停步收束正常。正式累計7/32人物搭配、2個模型屋、0/3小遊戲美術重製；其餘25組人物搭配待完成，不代表整體完成。

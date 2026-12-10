@@ -19,6 +19,9 @@
   },
   "passed": 18,
   "failed": 0,
+  "published_commit": "8e2688f21a5c026b597054550a6181bb34c04ccb",
+  "published_pages_run": 48497487695,
+  "deployment": "completed/success; all 10 published Git blobs matched the verified local artifacts",
   "visual_review": "All three complete figures retained two hands, two feet, clothing and ground contact; integrated idle and worry poses showed no adjacent atlas cell bleed.",
   "notes": "The initial office QA fixture incorrectly reused artist career data and the artist-only ratio assumption. The harness was corrected, then the supported office combinations were given the existing 3:2 model-house layout class. All affected automated and visual checks were rerun."
 }
