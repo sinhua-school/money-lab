@@ -1,0 +1,24 @@
+{
+  "batch": "2A-4",
+  "date": "2026-12-10",
+  "candidate_commit": "16aea51df95fa0fdb1c399d625e5eb1d310e7f34",
+  "isolated_qa_commit": "f8492f2fb4e0331b2717f54e4ef66792641dbadf",
+  "pages_run": 48496810832,
+  "environment": "cloud Chromium size simulation; not iOS, Safari, electronic whiteboard or projector hardware",
+  "combinations": [
+    {"person": 2, "job": "artist", "label": "綁髮插畫接案者"},
+    {"person": 1, "job": "office", "label": "捲髮行政人員"},
+    {"person": 2, "job": "office", "label": "綁髮行政人員"}
+  ],
+  "sizes": ["390x844", "844x390", "768x1024", "1024x768", "1366x768", "1920x1080"],
+  "checks": ["no_horizontal_overflow", "scene_ratio", "figure_inside_scene", "no_text_overlap", "44px_control_visible", "no_page_error", "walk_start", "smooth_stop", "reduced_motion", "mobile_book_panel", "mobile_life_panel"],
+  "results": {
+    "2:artist": [true, true, true, true, true, true],
+    "1:office": [true, true, true, true, true, true],
+    "2:office": [true, true, true, true, true, true]
+  },
+  "passed": 18,
+  "failed": 0,
+  "visual_review": "All three complete figures retained two hands, two feet, clothing and ground contact; integrated idle and worry poses showed no adjacent atlas cell bleed.",
+  "notes": "The initial office QA fixture incorrectly reused artist career data and the artist-only ratio assumption. The harness was corrected, then the supported office combinations were given the existing 3:2 model-house layout class. All affected automated and visual checks were rerun."
+}
