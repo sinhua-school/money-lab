@@ -1,0 +1,29 @@
+{
+  "environment": "Cloud Chromium iframe viewport simulation; not iOS, Safari, projector, or whiteboard hardware",
+  "candidateCommit": "93f6fb5edcd57438b1e7fceaf33d24fb330053c0",
+  "qaDeployment": "12534ba5b89bdfb4f8fcdd92d94cd99dcd050f26",
+  "sizes": ["390x844", "844x390", "768x1024", "1024x768", "1366x768", "1920x1080"],
+  "people": [
+    {
+      "person": "0",
+      "job": "courier",
+      "passed": 6,
+      "failed": 0,
+      "checks": ["overflow", "ratio", "figureInScene", "noTextOverlap", "controlVisible", "noErrors", "walking", "stopped", "reduced", "bookPanel", "lifePanel"]
+    },
+    {
+      "person": "1",
+      "job": "courier",
+      "passed": 6,
+      "failed": 0,
+      "checks": ["overflow", "ratio", "figureInScene", "noTextOverlap", "controlVisible", "noErrors", "walking", "stopped", "reduced", "bookPanel", "lifePanel"]
+    }
+  ],
+  "totalPassed": 12,
+  "totalFailed": 0,
+  "visualReview": {
+    "person0": "Event reaction checked at 1366x768: full hands and feet, no adjacent-cell bleed, grounded feet, readable text.",
+    "person1": "Idle and walking presentation checked at 1366x768: full hands and feet, no adjacent-cell bleed, grounded feet, readable text.",
+    "scene": "3:2 delivery neighborhood remains fully framed with central character space and no baked-in readable text."
+  }
+}
