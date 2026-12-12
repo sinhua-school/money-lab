@@ -1,0 +1,45 @@
+{
+  "batch": "2D-2 courier completion",
+  "date": "2026-12-12",
+  "candidateCommit": "6b3904d15e9267ff7f7582bf893ec44eaeabe2a8",
+  "qaDeployment": "5cff778984e4f59ca2f8614a94f86a1d86794165",
+  "environment": "Cloud Chromium iframe viewport simulation; not iOS, Safari, projector, or electronic whiteboard hardware",
+  "sizes": ["390x844", "844x390", "768x1024", "1024x768", "1366x768", "1920x1080"],
+  "people": [
+    {
+      "personId": 2,
+      "job": "courier",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "personId": 3,
+      "job": "courier",
+      "passed": 6,
+      "failed": 0
+    }
+  ],
+  "checks": [
+    "assetLoaded",
+    "overflow",
+    "sceneRatio3to2",
+    "figureInsideScene",
+    "noTextOverlap",
+    "touchTarget44px",
+    "noPageErrors",
+    "walkingStarts",
+    "walkingStops",
+    "reducedMotion",
+    "mobilePanelSwitch"
+  ],
+  "visualReview": {
+    "person2": "Event reaction visible; complete hands and feet; grounded; no adjacent atlas frame or text overlap.",
+    "person3": "Idle, continuous in-place gait, stop-to-think and happy feedback visible; glasses preserved; grounded; no slice seam.",
+    "scene": "Courier model-house scene remains fully framed at 3:2."
+  },
+  "limitations": [
+    "In-place articulated gait only; not directional walking.",
+    "Native fullscreen was not changed or rerun in this batch.",
+    "No physical iOS, Safari, projector, or electronic whiteboard test."
+  ]
+}
