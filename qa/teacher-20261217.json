@@ -1,0 +1,36 @@
+{
+  "status": "candidate-tests-passed-browser-pending",
+  "baseline": "bbb783326338f9f68c4348cd5ca33b86ad45b171",
+  "branch": "art/teacher-recovery-20261217",
+  "candidateCounts": {
+    "personCareerPairs": "19/32",
+    "modelHouseScenes": 5,
+    "remadeMinigames": "0/3"
+  },
+  "assets": [
+    "teacher-person0-v1.webp",
+    "teacher-person1-v1.webp",
+    "teacher-person2-v1.webp",
+    "town-teacher-v1.webp"
+  ],
+  "automatedTests": {
+    "officeFigure": "passed: 13 fallback combinations, 3 teacher figures x 4 moods, 1401 gait samples",
+    "reserve": "passed: 8 stressed complete journeys and old-save migration",
+    "audit": "passed: medical/month-end and 60 minigame success/failure runs",
+    "evolution": "passed: 32 complete journeys and 793 causal events"
+  },
+  "browser": {
+    "status": "pending",
+    "reason": "Local Chromium wrapper points to a missing executable after the executor restart.",
+    "plannedSizes": ["390x844", "844x390", "768x1024", "1024x768", "1366x768", "1920x1080"],
+    "hardwareNotTested": ["iOS Safari", "electronic whiteboard", "projector"]
+  },
+  "remote": {
+    "branchCreated": "art/teacher-recovery-20261217",
+    "commitCreated": false,
+    "publishedToMain": false,
+    "blocker": "GitHub Connector write calls timed out without creating objects; browser upload reached the commit screen but was not submitted in a non-interactive run."
+  },
+  "gameplayRulesChanged": false,
+  "saveKeyChanged": false
+}
