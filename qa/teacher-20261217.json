@@ -1,0 +1,30 @@
+{
+  "batch": "2E-1 teacher group",
+  "date": "2026-12-19",
+  "status": "candidate-browser-passed-publish-pending",
+  "baseline": "e1dd31ad837a38686a2668d867993b67ae100d08",
+  "candidateCommit": "ff8100ae46db9d6c36857ce34a08b21ebaa858af",
+  "environment": "Cloud Chromium iframe viewport simulation; not iOS, Safari, projector, or electronic whiteboard hardware",
+  "sizes": ["390x844", "844x390", "768x1024", "1024x768", "1366x768", "1920x1080"],
+  "people": [
+    {"personId": 0, "job": "teacher", "passed": 6, "failed": 0},
+    {"personId": 1, "job": "teacher", "passed": 6, "failed": 0},
+    {"personId": 2, "job": "teacher", "passed": 6, "failed": 0}
+  ],
+  "checks": ["assetLoaded", "overflow", "sceneRatio3to2", "figureInsideScene", "noTextOverlap", "touchTarget44px", "noPageErrors", "walkingStarts", "walkingStops", "reducedMotion", "mobilePanelSwitch"],
+  "visualReview": {
+    "states": ["idle", "thinking", "incident", "success", "walking", "stopped"],
+    "result": "Complete hands, feet and clothing remain visible; grounding and 3:2 school framing pass; no adjacent atlas frames or text overlap observed."
+  },
+  "automatedTests": {
+    "officeFigure": "passed: 13 fallback combinations, 3 teacher figures x 4 moods, 1401 gait samples",
+    "reserve": "passed: old-save migration and 8 stressed journeys",
+    "audit": "passed: medical/month-end and 60 minigame success/failure runs",
+    "evolution": "passed: 32 complete journeys and 793 causal events"
+  },
+  "candidateCounts": {"personCareerPairs": "19/32", "modelHouseScenes": 5, "remadeMinigames": "0/3"},
+  "limitations": ["The gait is articulated in-place stepping, not directional travel.", "No real iOS/Safari, electronic whiteboard or projector hardware test was performed."],
+  "gameplayRulesChanged": false,
+  "saveKeyChanged": false,
+  "publishedToMain": false
+}
