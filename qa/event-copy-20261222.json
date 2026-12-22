@@ -1,0 +1,21 @@
+{
+  "batch": "2E-2a",
+  "date": "2026-12-22",
+  "status": "automated-pass-publish-pending",
+  "reason": "The generic zero-cost caption '現在不付款' was misleading for the lost-wallet event.",
+  "changes": {
+    "lostProperty": "失物處理流程 · 不列入可支用金額",
+    "otherZeroCost": "沒有立即支出",
+    "gameplayRulesChanged": false,
+    "financialValuesChanged": false,
+    "saveSchemaChanged": false
+  },
+  "tests": {
+    "eventCopy": "pass",
+    "officeFigure": "pass: 12 fallback combinations, 4 teacher figures x 4 moods, 1401 gait samples",
+    "reserve": "pass: old saves and 8 stressed journeys",
+    "audit": "pass: medical/month-end and 60 mini-games",
+    "evolution": "pass: 32 journeys and 793 causal events"
+  },
+  "publication": null
+}
