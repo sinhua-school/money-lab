@@ -1,0 +1,41 @@
+{
+  "batch": "2E-2",
+  "date": "2026-12-22",
+  "status": "automated-pass-browser-pending",
+  "baseCommit": "3b78990627ef3368686ea165c5dd7130f4e4fec2",
+  "branch": "art/teacher4-20261222",
+  "scope": {
+    "newCharacterCombinations": ["personId=3/teacher"],
+    "newAssets": ["teacher-person3-v1.webp"],
+    "changedRules": false,
+    "changedSaveSchema": false
+  },
+  "assetChecks": {
+    "dimensions": "1536x1024",
+    "transparent": true,
+    "layout": "4 columns x 2 rows",
+    "poses": ["idle", "think", "worry", "happy"],
+    "manual": [
+      "灰髮與圓框眼鏡在四姿態一致",
+      "全身、雙手、雙腳及鞋底未裁切",
+      "服裝、左上暖光與接地陰影延續教師組",
+      "沒有文字、金額、介面或按鈕烘焙進圖片"
+    ]
+  },
+  "automatedTests": {
+    "officeFigure": "pass: 12 fallback combinations, 4 teacher figures x 4 moods, 1401 gait samples",
+    "reserve": "pass: old saves and 8 stressed journeys",
+    "audit": "pass: medical/month-end and 60 mini-games",
+    "evolution": "pass: 32 journeys and 793 causal events"
+  },
+  "browserChecks": {
+    "localChromium": "blocked: /usr/bin/chromium wrapper points to missing /usr/lib/chromium/chromium",
+    "planned": "use cloud Chromium against isolated branch asset, then verify formal Pages after merge",
+    "notClaimed": ["iOS hardware", "iPad hardware", "electronic whiteboard hardware", "projector hardware"]
+  },
+  "countsAfterBatch": {
+    "characterCombinations": "20/32",
+    "modelHouseScenes": 5,
+    "miniGames": "0/3"
+  }
+}
