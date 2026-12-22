@@ -1,7 +1,7 @@
 {
   "batch": "2E-2",
   "date": "2026-12-22",
-  "status": "automated-pass-browser-pending",
+  "status": "published-and-pages-verified",
   "baseCommit": "3b78990627ef3368686ea165c5dd7130f4e4fec2",
   "branch": "art/teacher4-20261222",
   "scope": {
@@ -30,8 +30,15 @@
   },
   "browserChecks": {
     "localChromium": "blocked: /usr/bin/chromium wrapper points to missing /usr/lib/chromium/chromium",
-    "planned": "use cloud Chromium against isolated branch asset, then verify formal Pages after merge",
+    "cloudChromium": "pass: formal art-preview selected personId=3/teacher; WebP and teacher scene loaded; worry, walk and stop-think transitions passed; no horizontal overflow; all controls 48px high",
+    "cacheObservation": "first request briefly served the older module; after Pages propagation and a fresh versioned request, office-figure.js?v=20261222-teacher-complete and teacher-person3-v1.webp were active",
     "notClaimed": ["iOS hardware", "iPad hardware", "electronic whiteboard hardware", "projector hardware"]
+  },
+  "publication": {
+    "pullRequest": 2,
+    "mainCommit": "785e1603553cd7ec276049229c10f043392e979a",
+    "formalUrl": "https://sinhua-school.github.io/money-lab/",
+    "previewUrl": "https://sinhua-school.github.io/money-lab/art-preview.html"
   },
   "countsAfterBatch": {
     "characterCombinations": "20/32",
