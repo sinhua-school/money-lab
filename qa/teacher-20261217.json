@@ -1,7 +1,7 @@
 {
   "batch": "2E-1 teacher group",
   "date": "2026-12-19",
-  "status": "candidate-browser-passed-publish-pending",
+  "status": "published-and-pages-verified",
   "baseline": "e1dd31ad837a38686a2668d867993b67ae100d08",
   "candidateCommit": "ff8100ae46db9d6c36857ce34a08b21ebaa858af",
   "environment": "Cloud Chromium iframe viewport simulation; not iOS, Safari, projector, or electronic whiteboard hardware",
@@ -26,5 +26,8 @@
   "limitations": ["The gait is articulated in-place stepping, not directional travel.", "No real iOS/Safari, electronic whiteboard or projector hardware test was performed."],
   "gameplayRulesChanged": false,
   "saveKeyChanged": false,
-  "publishedToMain": false
+  "publishedToMain": true,
+  "pullRequest": 1,
+  "publishCommit": "3b78990627ef3368686ea165c5dd7130f4e4fec2",
+  "pagesVerified": "2026-12-21 Asia/Taipei"
 }

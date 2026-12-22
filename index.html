@@ -3134,7 +3134,7 @@ function render(person,job,skill=0,safety=0,done=false,mood='calm'){
  const office=[0,1,2,3].includes(personId)&&job==='office';
  const kitchen=[0,1,2,3].includes(personId)&&job==='kitchen';
  const courier=[0,1,2,3].includes(personId)&&job==='courier';
- const teacher=[0,1,2].includes(personId)&&job==='teacher';
+ const teacher=[0,1,2,3].includes(personId)&&job==='teacher';
  if(!artist&&!office&&!kitchen&&!courier&&!teacher)return previous.render(person,job,skill,safety,done,mood);
  const filename=teacher?`teacher-person${personId}-v1.webp`:courier?`courier-person${personId}-v1.png`:kitchen?`kitchen-person${personId}-v1.png`:artist
   ?(personId===1?'artist-figure-v1.png':`artist-person${personId}-v1.png`)
@@ -3173,7 +3173,7 @@ function rig(v,p,weight){const g=gait(p,weight),skirt=v.dataset.job==='teacher'&
 w.avatarSVG=w.PuppetArt.render=render;
 w.PuppetArt.setMood=(el,m)=>{if(!mood(el,m))previous.setMood(el,m);};
 w.PuppetArt.update=(el,e)=>{if(!mood(el,emotions[e]||'calm'))previous.update(el,e);};
-w.WalkArt.avatar=(x,e='🙂')=>(([0,1,2].includes(Number(x.career.personId))&&x.career.job==='teacher')||([0,1,2,3].includes(Number(x.career.personId))&&x.career.job==='courier')||([0,1,2,3].includes(Number(x.career.personId))&&x.career.job==='kitchen')||([0,1,2,3].includes(Number(x.career.personId))&&x.career.job==='office')||([0,1,2,3].includes(Number(x.career.personId))&&x.career.job==='artist'))?`<div class="walk-person-art">${render(x.career.personId,x.career.job,x.training.filter(t=>t.type==='skill').length,x.training.filter(t=>t.type==='safety').length,x.goalPlan.paid,emotions[e]||'calm')}</div>`:previous.avatar(x,e);
+w.WalkArt.avatar=(x,e='🙂')=>(([0,1,2,3].includes(Number(x.career.personId))&&x.career.job==='teacher')||([0,1,2,3].includes(Number(x.career.personId))&&x.career.job==='courier')||([0,1,2,3].includes(Number(x.career.personId))&&x.career.job==='kitchen')||([0,1,2,3].includes(Number(x.career.personId))&&x.career.job==='office')||([0,1,2,3].includes(Number(x.career.personId))&&x.career.job==='artist'))?`<div class="walk-person-art">${render(x.career.personId,x.career.job,x.training.filter(t=>t.type==='skill').length,x.training.filter(t=>t.type==='safety').length,x.goalPlan.paid,emotions[e]||'calm')}</div>`:previous.avatar(x,e);
 // Expose pure geometry for deterministic foot-contact regression checks.
 w.OfficeFigureMath={gait,segment};
 let phase=0,last=null,blend=0;
