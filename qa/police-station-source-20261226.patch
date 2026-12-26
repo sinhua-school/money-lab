@@ -1,0 +1,39 @@
+--- a/src/game-look.js
++++ b/src/game-look.js
+@@ -39 +39,4 @@
+-G.scene=(job,kind)=>job==='teacher'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="校園生活與教室前庭，模型屋場景"><image href="town-teacher-v1.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:job==='courier'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="外送生活街區與休息站，模型屋場景"><image href="town-courier-v1.png" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:legacyScene(job,kind);
++G.scene=(job,kind)=>{
++ if(job==='police'&&(!kind||kind==='normal'))return `<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="社區勤務站前庭，模型屋場景"><image href="town-police-v1.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`;
++ return job==='teacher'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="校園生活與教室前庭，模型屋場景"><image href="town-teacher-v1.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:job==='courier'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="外送生活街區與休息站，模型屋場景"><image href="town-courier-v1.png" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:legacyScene(job,kind);
++};
+--- a/src/clarity.css
++++ b/src/clarity.css
+@@ -89 +89 @@
+-body.flow-mode.classroom-mode .world-companion .world-life-row .world-visual.teacher-pilot-scene{height:auto;min-height:0;max-height:none;aspect-ratio:3/2;align-self:center}
++body.flow-mode.classroom-mode .world-companion .world-life-row .world-visual:is(.teacher-pilot-scene,.world-visual:has(image[href="town-police-v1.webp"])){height:auto;min-height:0;max-height:none;aspect-ratio:3/2;align-self:center}
+@@ -97,3 +97,3 @@
+- body.flow-mode.classroom-mode .world-life-row:has(.teacher-pilot-scene){grid-template-columns:108px minmax(0,1fr);align-items:start}
+- body.flow-mode.classroom-mode .world-companion .world-life-row .world-visual.teacher-pilot-scene{align-self:start}
+- body.flow-mode.classroom-mode .teacher-pilot-scene .stage-reaction{font-size:16px;padding:3px}
++ body.flow-mode.classroom-mode .world-life-row:has(:is(.teacher-pilot-scene,.world-visual:has(image[href="town-police-v1.webp"]))){grid-template-columns:108px minmax(0,1fr);align-items:start}
++ body.flow-mode.classroom-mode .world-companion .world-life-row .world-visual:is(.teacher-pilot-scene,.world-visual:has(image[href="town-police-v1.webp"])){align-self:start}
++ body.flow-mode.classroom-mode :is(.teacher-pilot-scene,.world-visual:has(image[href="town-police-v1.webp"])) .stage-reaction{font-size:16px;padding:3px}
+@@ -105 +105 @@
+- body.flow-mode.classroom-mode .world-life-row:has(.teacher-pilot-scene){grid-template-columns:minmax(0,1fr)}
++ body.flow-mode.classroom-mode .world-life-row:has(:is(.teacher-pilot-scene,.world-visual:has(image[href="town-police-v1.webp"]))){grid-template-columns:minmax(0,1fr)}
+--- a/src/art-preview.html
++++ b/src/art-preview.html
+@@ -39 +39,4 @@
+-G.scene=(job,kind)=>job==='teacher'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="校園生活與教室前庭，模型屋場景"><image href="town-teacher-v1.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:job==='courier'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="外送生活街區與休息站，模型屋場景"><image href="town-courier-v1.png" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:legacyScene(job,kind);
++G.scene=(job,kind)=>{
++ if(job==='police'&&(!kind||kind==='normal'))return `<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="社區勤務站前庭，模型屋場景"><image href="town-police-v1.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`;
++ return job==='teacher'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="校園生活與教室前庭，模型屋場景"><image href="town-teacher-v1.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:job==='courier'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="外送生活街區與休息站，模型屋場景"><image href="town-courier-v1.png" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:legacyScene(job,kind);
++};
+--- a/src/characters.html
++++ b/src/characters.html
+@@ -39 +39,4 @@
+-G.scene=(job,kind)=>job==='teacher'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="校園生活與教室前庭，模型屋場景"><image href="town-teacher-v1.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:job==='courier'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="外送生活街區與休息站，模型屋場景"><image href="town-courier-v1.png" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:legacyScene(job,kind);
++G.scene=(job,kind)=>{
++ if(job==='police'&&(!kind||kind==='normal'))return `<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="社區勤務站前庭，模型屋場景"><image href="town-police-v1.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`;
++ return job==='teacher'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="校園生活與教室前庭，模型屋場景"><image href="town-teacher-v1.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:job==='courier'&&(!kind||kind==='normal')?`<svg xmlns="http://www.w3.org/2000/svg" class="game-town town-model-pilot" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" role="img" aria-label="外送生活街區與休息站，模型屋場景"><image href="town-courier-v1.png" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/></svg>`:legacyScene(job,kind);
++};
